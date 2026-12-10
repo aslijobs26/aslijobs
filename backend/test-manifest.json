@@ -151,7 +151,11 @@
     "src/modules/notifications/messages-history.test.ts",
     "src/modules/geo/language-region.test.ts",
     "src/modules/payments/*.test.ts",
-    "src/modules/subscriptions/*.test.ts"
+    "src/modules/subscriptions/*.test.ts",
+    "src/modules/mcp/mcp-public.test.ts",
+    "src/modules/mcp/mcp.routes.test.ts",
+    "src/modules/mcp-oauth/mcp-oauth.service.test.ts",
+    "src/modules/chatbot/chatbot.test.ts"
   ],
   "exclude": []
 }

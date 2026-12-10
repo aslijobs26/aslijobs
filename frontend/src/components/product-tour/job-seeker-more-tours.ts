@@ -55,7 +55,7 @@ export const JOB_SEEKER_MORE_TOURS: readonly ProductTourDefinition[] = [
 
 export const JOB_SEARCH_PAGE_TOURS: readonly ProductTourDefinition[] = [
   {
-    id: "seeker-job-search-v3",
+    id: "seeker-job-search-v4",
     label: "Job Search",
     autoStart: true,
     routes: [{ path: "/jobs", match: "exact" }],
@@ -68,12 +68,43 @@ export const JOB_SEARCH_PAGE_TOURS: readonly ProductTourDefinition[] = [
         align: "start",
       },
       {
+        target: "ask-ai-button",
+        title: "Ask AI",
+        description:
+          "Tap, choose ChatGPT, Claude or Gemini, then press send. The AI shows you jobs.",
+        side: "bottom",
+        align: "start",
+      },
+      {
         target: "job-search-first-card-apply",
         title: "Apply",
         description:
           "Apply Now sends your application. Finish your profile or choose a resume when the job asks for one.",
         side: "bottom",
         align: "end",
+      },
+      replayStep,
+    ],
+  },
+  {
+    // Started from "Show me how" inside the Ask AI panel (not automatic).
+    id: "seeker-ask-ai-v2",
+    label: "Ask AI",
+    routes: [{ path: "/jobs", match: "exact" }],
+    steps: [
+      {
+        target: "ask-ai-apps",
+        title: "1. Tap one",
+        description: "ChatGPT, Claude or Gemini opens with your job question.",
+        side: "bottom",
+        align: "center",
+      },
+      {
+        target: "ask-ai-send",
+        title: "2. Press send",
+        description: "The AI shows you jobs. Tap a job link to apply.",
+        side: "top",
+        align: "center",
       },
       replayStep,
     ],

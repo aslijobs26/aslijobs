@@ -33,6 +33,7 @@ export const OPERATIONS_ROUTES = {
   PROMOTIONS_EVENTS: "/operations/promotions-events",
   LANGUAGES: "/operations/languages",
   WEBSITE_KNOWLEDGE: "/operations/website-knowledge",
+  AI_CHATBOT: "/operations/ai-chatbot",
   BLOGS: "/operations/blogs",
   BLOGS_NEW: "/operations/blogs/new",
   BLOG_CATEGORIES: "/operations/blog-categories",

@@ -25,6 +25,8 @@ import {
 } from "./modules/storage/cloudinary-public-uploads.js";
 import { isSensitiveUploadPublicPath } from "./modules/storage/private-file.service.js";
 import apiRouter from "./routes/index.js";
+import mcpRouter from "./modules/mcp/mcp.routes.js";
+import { mcpOAuthRouter } from "./modules/mcp-oauth/mcp-oauth.routes.js";
 
 const app = express();
 
@@ -253,6 +255,13 @@ const apiRateLimit = rateLimit({
 });
 
 app.use("/api/v1", apiRateLimit);
+
+// Public MCP server for AI assistants (read-only public job data).
+if (env.MCP_ENABLED) {
+  // OAuth endpoints (/.well-known/*, /oauth/*) so AI apps can connect a job seeker's account.
+  app.use(mcpOAuthRouter);
+  app.use("/mcp", mcpRouter);
+}
 
 app.get("/api/v1/health", (_req, res) => {
   res.json({

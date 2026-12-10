@@ -1,4 +1,5 @@
 import { AnalyticsBeacon } from "@/components/analytics/AnalyticsBeacon";
+import { ChatbotWidget } from "@/components/chatbot/ChatbotWidget";
 import { FloatingBottomNav } from "@/components/layout/FloatingBottomNav";
 import { FloatingWhatsAppButton } from "@/components/layout/FloatingWhatsAppButton";
 import { Navbar } from "@/components/layout/Navbar";
@@ -17,6 +18,8 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <Footer />
       <FloatingBottomNav />
       <FloatingWhatsAppButton />
+      {/* Shown only when the AI Chatbot is turned on in the operations dashboard. */}
+      <ChatbotWidget />
     </>
   );
 }

@@ -78,7 +78,7 @@ describe("product tour route selection", () => {
   });
 
   it("does not run the job search tour on a job detail page", () => {
-    assert.equal(selectTourForPath(JOB_SEARCH_TOURS, "/jobs")?.id, "seeker-job-search-v3");
+    assert.equal(selectTourForPath(JOB_SEARCH_TOURS, "/jobs")?.id, "seeker-job-search-v4");
     assert.equal(selectTourForPath(JOB_SEARCH_TOURS, "/jobs/AJ-2026-000054"), null);
   });
 

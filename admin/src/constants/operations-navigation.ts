@@ -9,6 +9,7 @@ import {
   Home,
   Inbox,
   BookOpen,
+  Bot,
   Newspaper,
   Video,
   Languages,
@@ -252,6 +253,13 @@ export const OPERATIONS_NAV_SECTIONS: OperationsNavSection[] = [
         label: "Website Knowledge",
         href: OPERATIONS_ROUTES.WEBSITE_KNOWLEDGE,
         icon: BookOpen,
+        requiredPermission: { module: "whatsapp", action: "read" },
+      },
+      {
+        id: "ai-chatbot",
+        label: "AI Chatbot",
+        href: OPERATIONS_ROUTES.AI_CHATBOT,
+        icon: Bot,
         requiredPermission: { module: "whatsapp", action: "read" },
       },
       {

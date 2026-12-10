@@ -17,13 +17,17 @@ import teamRouter from "../modules/team/team.routes.js";
 import whatsappRouter from "../modules/whatsapp/whatsapp.routes.js";
 import hireAssistRouter from "../modules/hire-assist/hire-assist.routes.js";
 import blogPublicRouter from "../modules/blogs/blog.routes.js";
+import { aiConnectApiRouter } from "../modules/mcp-oauth/mcp-oauth.routes.js";
 import { videoPublicRouter } from "../modules/videos/video.routes.js";
+import chatbotRouter from "../modules/chatbot/chatbot.routes.js";
 
 const apiRouter = Router();
 
 apiRouter.use("/auth", authRouter);
 apiRouter.use("/employers", employerRouter);
 apiRouter.use("/jobs", jobRouter);
+// AI app (ChatGPT / Claude) account connection, used by the website /connect page.
+apiRouter.use("/jobseekers/ai-connect", aiConnectApiRouter);
 apiRouter.use("/jobseekers", jobSeekerRouter);
 apiRouter.use("/resumes", resumeRouter);
 apiRouter.use("/applications", applicationRouter);
@@ -40,5 +44,7 @@ apiRouter.use("/blogs", blogPublicRouter);
 apiRouter.use("/videos", videoPublicRouter);
 apiRouter.use("/subscriptions", subscriptionRouter);
 apiRouter.use("/payments", paymentRouter);
+// Website chat assistant; on/off, providers and caps are managed in the operations dashboard.
+apiRouter.use("/chatbot", chatbotRouter);
 
 export default apiRouter;

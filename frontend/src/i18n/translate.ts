@@ -14,6 +14,8 @@ import { seekerBundle } from "./bundles/seeker";
 import { seekerOfferResponseBundle } from "./bundles/seeker-offer-response";
 import { termsBundle } from "./bundles/terms";
 import { whatsappFabBundle } from "./bundles/whatsapp-fab";
+import { askAiBundle } from "./bundles/ask-ai";
+import { chatbotBundle } from "./bundles/chatbot";
 import { useSiteLanguage } from "./site-language";
 import en from "./locales/en.json";
 import hi from "./locales/hi.json";
@@ -39,6 +41,8 @@ const BUNDLES = [
   termsBundle,
   privacyBundle,
   whatsappFabBundle,
+  askAiBundle,
+  chatbotBundle,
 ] as const;
 
 type Messages = typeof en &
@@ -56,7 +60,9 @@ type Messages = typeof en &
   (typeof publicContentBundle)["en"] &
   (typeof termsBundle)["en"] &
   (typeof privacyBundle)["en"] &
-  (typeof whatsappFabBundle)["en"];
+  (typeof whatsappFabBundle)["en"] &
+  (typeof askAiBundle)["en"] &
+  (typeof chatbotBundle)["en"];
 
 export type { Messages };
 

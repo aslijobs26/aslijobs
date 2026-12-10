@@ -4,6 +4,7 @@ import axios, {
   type InternalAxiosRequestConfig,
 } from "axios";
 import { getApiUrl } from "@/constants/env";
+import { getActiveAuthRealm } from "@/utils/auth-realm";
 import {
   clearEmployerAuthSession,
   getEmployerAccessToken,
@@ -106,6 +107,11 @@ function resolveAuthRealm(
   const isNotificationsRequest = requestUrl.includes("/notifications");
   if (isNotificationsRequest) {
     return pathname.startsWith("/employer") ? "employer" : "job-seeker";
+  }
+
+  // The chat assistant acts as whoever is signed in (employer wins, as in the UI).
+  if (requestUrl.includes("/chatbot/")) {
+    return getActiveAuthRealm() ?? "job-seeker";
   }
 
   const isPublicJobsRequest = requestUrl.includes("/jobs/public");

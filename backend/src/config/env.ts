@@ -461,6 +461,39 @@ const envSchema = z.object({
     .min(60_000)
     .max(86_400_000)
     .default(600_000),
+  /**
+   * Public MCP server at /mcp (AI assistants: ChatGPT, Claude, Gemini).
+   * Read-only, public job data only. Empty → enabled; "false" turns it off (404).
+   */
+  MCP_ENABLED: z.preprocess((value) => {
+    if (typeof value === "boolean") return value;
+    const raw = String(value ?? "").trim().toLowerCase();
+    return raw === "" ? true : raw === "true";
+  }, z.boolean()),
+  /** Requests per minute per IP on /mcp. */
+  MCP_RATE_LIMIT_PER_MIN: z.coerce.number().int().min(1).max(10_000).default(60),
+  /**
+   * Extra comma-separated browser origins allowed to call /mcp. Requests
+   * without an Origin header (server-side AI clients) are always allowed.
+   */
+  MCP_ALLOWED_ORIGINS: z.string().optional().default(""),
+  /**
+   * Hosts AI apps may use as OAuth redirect URIs when connecting a job
+   * seeker's account (ChatGPT, Claude). localhost is also allowed outside production.
+   */
+  MCP_OAUTH_REDIRECT_HOSTS: z
+    .string()
+    .optional()
+    .default("chatgpt.com,openai.com,claude.ai,claude.com"),
+  /**
+   * Website chatbot. Providers, keys, routing and caps are managed from the
+   * operations dashboard (AI Chatbot page); these are only server-side guards.
+   * 32+ character secret that encrypts provider API keys stored in MongoDB.
+   * Empty outside production → derived from JWT_ACCESS_SECRET (dev only).
+   */
+  CHATBOT_SECRETS_KEY: z.string().optional().default(""),
+  /** Chat messages per minute per IP (burst guard; daily caps live in the dashboard). */
+  CHATBOT_RATE_LIMIT_PER_MIN: z.coerce.number().int().min(1).max(1_000).default(20),
 });
 
 const parsed = envSchema.safeParse(process.env);
@@ -580,6 +613,11 @@ if (parsed.data.NODE_ENV === "production") {
       "Production refused to start: CASHFREE_APP_ID and CASHFREE_SECRET_KEY are required when CASHFREE_ENV=production.",
     );
     process.exit(1);
+  }
+  if (parsed.data.CHATBOT_SECRETS_KEY.trim().length < 32) {
+    console.error(
+      "Production warning: CHATBOT_SECRETS_KEY is missing or shorter than 32 characters. Chatbot provider keys cannot be saved.",
+    );
   }
   if (parsed.data.STORAGE_PROVIDER !== "cloudinary") {
     console.error(

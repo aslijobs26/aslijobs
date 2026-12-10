@@ -37,6 +37,7 @@ import { OperationsMyWorkPerformancePage } from "./operations-my-work-performanc
 import { OperationsVerificationReviewPage } from "./operations-verification-review-page";
 import { OperationsVerificationsPage } from "./operations-verifications-page";
 import { OperationsWebsiteKnowledgePage } from "./operations-website-knowledge-page";
+import { OperationsChatbotPage } from "./operations-chatbot-page";
 import { OperationsBlogsPage } from "./operations-blogs-page";
 import { OperationsBlogEditorRoute } from "./operations-blog-editor-page";
 import { OperationsBlogPreviewPage } from "./operations-blog-preview-page";
@@ -217,6 +218,10 @@ export function AppRoutes() {
         <Route
           path={OPERATIONS_ROUTES.WEBSITE_KNOWLEDGE}
           element={<OperationsWebsiteKnowledgePage />}
+        />
+        <Route
+          path={OPERATIONS_ROUTES.AI_CHATBOT}
+          element={<OperationsChatbotPage />}
         />
         <Route path={OPERATIONS_ROUTES.BLOGS_NEW} element={<OperationsBlogEditorRoute />} />
         <Route path={`${OPERATIONS_ROUTES.BLOGS}/:blogId/edit`} element={<OperationsBlogEditorRoute />} />

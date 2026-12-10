@@ -3,6 +3,7 @@
 import { trackAnalyticsEvent } from "@/components/analytics/track-analytics-event";
 import { JobSearchProductTour } from "@/components/product-tour/ProductTourMounts";
 import { TakeTourButton } from "@/components/product-tour/ProductTourHost";
+import { AskAiPanel } from "@/components/ask-ai/AskAiPanel";
 import { JobSearchBar } from "@/components/job-search/JobSearchBar";
 import { JobSearchFiltersSidebar } from "@/components/job-search/JobSearchFiltersSidebar";
 import { JobSearchJobList } from "@/components/job-search/JobSearchJobList";
@@ -415,6 +416,8 @@ export function JobSearchPageContent() {
         }}
         onClearAll={handleClearAll}
       />
+
+      <AskAiPanel role={urlState.q} location={locationLabel} />
 
       <div className="mt-4 md:hidden">
         <JobSearchMobileFilters
